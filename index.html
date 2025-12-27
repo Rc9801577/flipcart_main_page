@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Header / Navbar -->
+<header class="navbar">
+    <div class="logo">Flipkart</div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search for Products, Brands and more">
+        <button>Search</button>
+    </div>
+
+    <div class="menu">
+        <button class="login-btn">Login</button>
+        <span>Become a Seller</span>
+        <span>More</span>
+        <span>Cart</span>
+    </div>
+</header>
+
+<!-- Category Row -->
+<section class="categories">
+    <div class="cat-box" data-category="grocery">Grocery</div>
+    <div class="cat-box" data-category="mobiles">Mobiles</div>
+    <div class="cat-box" data-category="fashion">Fashion</div>
+    <div class="cat-box" data-category="electronics">Electronics</div>
+    <div class="cat-box" data-category="home">Home</div>
+    <div class="cat-box" data-category="appliances">Appliances</div>
+    <div class="cat-box" data-category="beauty">Beauty</div>
+</section>
+
+<!-- Banner -->
+<section class="banner">
+    <img src="images/Screenshot 2025-12-27 145438.png" height="200" width="1600" class="banner-img" alt="Big Savings Day Banner">
+</section>
+
+
+<!-- Default Product Section -->
+<section class="products">
+    <h3>Best of Electronics</h3>
+
+    <div class="product-row">
+        <div class="product-card">
+            <img src="images/pngtree-headphones-colored-illustration-png-image_9097041.png">
+            <p>Headphones</p>
+            <span>₹999</span>
+        </div>
+
+        <div class="product-card">
+            <img src="images/smart-watch-isolated-on-transparent-background-png.png">
+            <p>Smart Watch</p>
+            <span>₹1499</span>
+        </div>
+
+        <div class="product-card">
+            <img src="images/pngtree-23-camera-vibrant-neon-color-for-dtf-print-free-download-png-image_9023546.png">
+            <p>Camera</p>
+            <span>₹5999</span>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORY CONTENT SECTIONS -->
+<section id="grocery" class="cat-section hidden">
+    <h2>Grocery Section</h2>
+    <p>Daily essentials, food & vegetables here...</p>
+</section>
+
+<section id="mobiles" class="cat-section hidden">
+    <h2>Mobiles Section</h2>
+    <p>Latest smartphones & accessories...</p>
+</section>
+
+<section id="fashion" class="cat-section hidden">
+    <h2>Fashion Section</h2>
+    <p>Clothes, shoes & lifestyle products...</p>
+</section>
+
+<section id="electronics" class="cat-section hidden">
+    <h2>Electronics Section</h2>
+    <p>TVs, laptops & gadgets...</p>
+</section>
+
+<section id="home" class="cat-section hidden">
+    <h2>Home Section</h2>
+    <p>Furniture & home improvement...</p>
+</section>
+
+<section id="appliances" class="cat-section hidden">
+    <h2>Appliances Section</h2>
+    <p>Refrigerators, washing machines & more...</p>
+</section>
+
+<section id="beauty" class="cat-section hidden">
+    <h2>Beauty Section</h2>
+    <p>Skincare, makeup & grooming...</p>
+</section>
+
+<!-- JavaScript -->
+<script>
+const categories = document.querySelectorAll(".cat-box");
+const sections = document.querySelectorAll(".cat-section");
+
+categories.forEach(cat => {
+    cat.addEventListener("click", () => {
+
+        sections.forEach(sec => sec.classList.add("hidden"));
+
+        const target = document.getElementById(cat.dataset.category);
+        if(target){
+            target.classList.remove("hidden");
+            window.scrollTo({top: target.offsetTop - 50, behavior: "smooth"});
+        }
+    });
+});
+</script>
+<!-- Footer -->
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h4>ABOUT</h4>
+      <a href="#">Contact Us</a>
+      <a href="#">About Us</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>HELP</h4>
+      <a href="#">Payments</a>
+      <a href="#">Cancellation & Returns</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>CONSUMER POLICY</h4>
+      <a href="#">Security</a>
+      <a href="#">Privacy</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>SOCIAL</h4>
+      <a href="#">Facebook</a>
+      <a href="#">YouTube</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Mail Us</h4>
+       <p>
+        Flipkart Ltd,<br>
+        pimpri,pune
+      </p>
+    </div>
+
+    
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Flipkart Pimpari Branch Pune</p>
+  </div>
+
+</footer>
+
+</body>
+</html>
